@@ -10,7 +10,8 @@ import {
   Check, 
   Globe, 
   Music, 
-  ShieldCheck 
+  ShieldCheck,
+  Sparkles 
 } from "lucide-react";
 import { SITE_INFO, CATEGORIES } from "@/data/fankarData";
 
@@ -42,11 +43,11 @@ export default function Footer({ onCategorySelect, onOpenBookingModal }: FooterP
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           {/* Col 1: About & Brand */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center group">
               <img
                 src={SITE_INFO.logoAlt}
                 alt="Fankar Online Logo"
-                className="max-h-12 w-auto object-contain"
+                className="max-h-12 w-auto object-contain [filter:invert(1)_hue-rotate(180deg)_brightness(1.2)] drop-shadow-[0_2px_12px_rgba(212,175,55,0.3)] group-hover:scale-105 transition-transform"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = SITE_INFO.logo;
                 }}

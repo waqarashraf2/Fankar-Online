@@ -88,13 +88,13 @@ export default function Navbar({ onOpenBookingModal, onSearchFocus }: NavbarProp
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo with official Fankar Online branding */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-44 sm:w-52 flex items-center">
+          {/* Official Fankar Online Logo with Golden Wings & Bright Text */}
+          <Link href="/" className="flex items-center group">
+            <div className="relative h-10 sm:h-12 w-auto flex items-center">
               <img
                 src={SITE_INFO.logoAlt}
                 alt="Fankar Online Logo"
-                className="max-h-11 w-auto object-contain brightness-110 filter drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)] group-hover:scale-105 transition-transform"
+                className="h-9 sm:h-11 w-auto object-contain [filter:invert(1)_hue-rotate(180deg)_brightness(1.2)] drop-shadow-[0_2px_12px_rgba(212,175,55,0.35)] group-hover:scale-105 transition-transform"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = SITE_INFO.logo;
                 }}
@@ -247,12 +247,15 @@ export default function Navbar({ onOpenBookingModal, onSearchFocus }: NavbarProp
             <Link 
               href="/" 
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2"
+              className="flex items-center"
             >
               <img
                 src={SITE_INFO.logoAlt}
                 alt="Fankar Online Logo"
-                className="h-9 w-auto object-contain"
+                className="h-9 w-auto object-contain [filter:invert(1)_hue-rotate(180deg)_brightness(1.2)] drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = SITE_INFO.logo;
+                }}
               />
             </Link>
             <button

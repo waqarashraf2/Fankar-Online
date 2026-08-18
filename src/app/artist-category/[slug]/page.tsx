@@ -44,10 +44,37 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const artists = ARTISTS.filter((artist) => {
     if (!category) return true;
+    const catNameLower = category.name.toLowerCase().trim();
+    const catSlug = category.slug.toLowerCase().trim();
+    const artistCat = artist.category.toLowerCase().trim();
+    const artistSecCat = (artist.secondaryCategory || "").toLowerCase().trim();
+
+    // Specific gender and category precision checks
+    if (catSlug === "male-singers" || catSlug === "top-male-singers") {
+      if (artistCat.includes("female") || artistSecCat.includes("female")) return false;
+      return (
+        artistCat.includes("male") ||
+        (!artistCat.includes("female") && (artistCat.includes("singer") || artistCat.includes("pop") || artistCat.includes("rock")))
+      );
+    }
+
+    if (catSlug === "female-singers" || catSlug === "top-female-singers") {
+      return artistCat.includes("female") || artistSecCat.includes("female");
+    }
+
+    if (catSlug === "qawwali-singers" || catSlug === "qawwals" || catSlug === "sufi-singers") {
+      return artistCat.includes("qawwal") || artistCat.includes("sufi") || artistSecCat.includes("qawwal") || artistSecCat.includes("sufi");
+    }
+
+    if (catSlug === "bands" || catSlug === "band") {
+      return artistCat.includes("band") || artistSecCat.includes("band");
+    }
+
     return (
-      artist.category.toLowerCase().includes(category.name.toLowerCase()) ||
-      (artist.secondaryCategory &&
-        artist.secondaryCategory.toLowerCase().includes(category.name.toLowerCase()))
+      artistCat === catNameLower ||
+      artistSecCat === catNameLower ||
+      artistCat.includes(catNameLower) ||
+      artistSecCat.includes(catNameLower)
     );
   });
 
